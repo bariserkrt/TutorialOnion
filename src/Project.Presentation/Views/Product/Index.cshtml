@@ -1,0 +1,114 @@
+﻿@using Project.Application.Wrappers;
+@model GenericPaginationResult<ProductDetailDTO>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold m-0">Product Manager</h3>
+    <a asp-controller="Product" asp-action="Create" class="btn btn-primary fw-bold">
+        <i class="fas fa-plus me-2"></i> Add New Product
+    </a>
+</div>
+
+<div class="modern-card">
+    <table class="table table-hover table-modern mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Items.Any())
+            {
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-muted">
+                        <i class="fas fa-box-open fs-1 mb-3 d-block"></i>
+                        <h5>No products found.</h5>
+                        <p>Click "Add New Product" to create your first product.</p>
+                    </td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>#@item.Id</td>
+                        <td class="fw-bold">@item.Name</td>
+                        <td>
+                            <span class="badge bg-light text-dark border">@item.CategoryName</span>
+                        </td>
+                        <td>$@item.Price.ToString("N2")</td>
+                        <td>
+                            @if (item.Stock > 10)
+                            {
+                                <span class="badge bg-success">@item.Stock in stock</span>
+                            }
+                            else if (item.Stock > 0)
+                            {
+                                <span class="badge bg-warning text-dark">@item.Stock low stock</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Out of stock</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-controller="Product" asp-action="Update" asp-route-id="@item.Id"
+                                   class="btn btn-light action-btn text-primary">
+                                <i class="fas fa-pen"></i> Edit
+                            </a>
+                            <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id"
+                                   class="btn btn-light action-btn text-bg-info">
+                                <i class="fas fa-search"></i> Detail
+                            </a>
+                            <a asp-controller="Product" asp-action="Delete" asp-route-id="@item.Id"
+                                   class="btn btn-light action-btn text-danger"
+                            >
+                                <i class="fas fa-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+        @if (Model.TotalPages > 1)
+        {
+            <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
+                <p class="text-muted small mb-0">
+                    Showing page <span class="fw-bold text-dark">@Model.CurrentPage</span> of <span class="fw-bold text-dark">@Model.TotalPages</span>
+                    (Total <span class="fw-bold text-dark">@Model.TotalCount</span> items)
+                </p>
+
+                <nav aria-label="Product pagination">
+                    <ul class="pagination pagination-sm mb-0 shadow-sm">
+                    
+                        <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                            <a class="page-link px-3 text-dark" asp-action="Index" asp-route-page="@(Model.CurrentPage - 1)">
+                                <i class="fas fa-chevron-left small me-1"></i> Prev
+                            </a>
+                        </li>
+
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                            </li>
+                        }
+
+                        <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                            <a class="page-link px-3 text-dark" asp-action="Index" asp-route-page="@(Model.CurrentPage + 1)">
+                                Next <i class="fas fa-chevron-right small ms-1"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        }
+</div>

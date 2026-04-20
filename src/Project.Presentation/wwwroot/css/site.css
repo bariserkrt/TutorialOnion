@@ -1,0 +1,121 @@
+/* admin.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 260px;
+    background: #1e1e2d;
+    color: #a2a3b7;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: #1b1b28;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+    .sidebar-menu li {
+        padding: 10px 20px;
+    }
+
+        .sidebar-menu li a {
+            color: #a2a3b7;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+            .sidebar-menu li a:hover, .sidebar-menu li a.active {
+                background: #1b1b28;
+                color: #ffffff;
+            }
+
+            .sidebar-menu li a i {
+                font-size: 1.2rem;
+                color: #3699ff;
+            }
+
+/* Main Content Styles */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f4f6f9;
+}
+
+.topbar {
+    height: 70px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 30px;
+}
+
+.content-container {
+    padding: 30px;
+}
+
+/* Card & Table Modernization */
+.modern-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.03);
+    border: none;
+    padding: 25px;
+}
+
+.table-modern th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #b5b5c3;
+    border-bottom: 2px solid #ebedf3;
+    padding-bottom: 15px;
+}
+
+.table-modern td {
+    vertical-align: middle;
+    color: #3f4254;
+    font-weight: 500;
+    border-bottom: 1px dashed #ebedf3;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-right: 5px;
+}

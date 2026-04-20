@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Project.Application/Project.Application.csproj" Id="588de1bf-9405-46bc-972b-8197a1dfbb66" />
+    <Project Path="src/Project.Domain/Project.Domain.csproj" />
+    <Project Path="src/Project.Infastructure/Project.Infastructure.csproj" Id="bd8fb286-71a4-49d4-aae7-5084670075f7" />
+    <Project Path="src/Project.Presentation/Project.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Core/">
+    <Project Path="tests/Core/Project.Application.UnitTests/Project.Application.UnitTests.csproj" Id="b1f13ca1-a3a5-43f2-a999-62af8fb10e64" />
+    <Project Path="tests/Core/Project.Domain.UnitTests/Project.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>

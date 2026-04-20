@@ -1,0 +1,33 @@
+﻿@model Project.Application.Dtos.Category.UpdateCategoryDTO;
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden border-primary border-bottom border-5">
+                <div class="card-header bg-primary bg-gradient text-white py-4 border-0 text-center">
+                    <i class="fas fa-folder-sync fa-3x mb-3 text-white-50"></i>
+                    <h4 class="mb-0 fw-bold">Update Category</h4>
+                    <p class="mb-0 text-white-50 small">Editing: <strong>@Model.Name</strong></p>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Update" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-bold text-muted">Category Name</label>
+                            <input asp-for="Name" class="form-control form-control-lg rounded-3 bg-light border-0" />
+                            <span asp-validation-for="Name" class="text-danger small fw-bold"></span>
+                        </div>
+
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-center mt-4">
+                            <a asp-action="Index" class="btn btn-light btn-lg rounded-pill px-5 text-muted border">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                                <i class="fas fa-sync me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
